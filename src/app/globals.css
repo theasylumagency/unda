@@ -30,6 +30,7 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--paper);
+  overflow-x: clip;
 }
 
 body {
@@ -37,6 +38,7 @@ body {
   background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font-geo-src), var(--font-display-src), sans-serif;
+  overflow-x: clip;
 }
 
 section[id] {
@@ -100,12 +102,104 @@ section[id] {
   animation: glow 3s infinite;
 }
 
+@keyframes hero-line-drift {
+  0% {
+    transform: translate3d(-1.5%, 0, 0);
+    stroke-dashoffset: 0;
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0);
+    stroke-dashoffset: -34;
+  }
+  100% {
+    transform: translate3d(-1.5%, 0, 0);
+    stroke-dashoffset: -68;
+  }
+}
+
+@keyframes hero-line-drift-reverse {
+  0% {
+    transform: translate3d(1%, 0, 0);
+    stroke-dashoffset: 0;
+  }
+  50% {
+    transform: translate3d(-1%, 1.5%, 0);
+    stroke-dashoffset: 28;
+  }
+  100% {
+    transform: translate3d(1%, 0, 0);
+    stroke-dashoffset: 56;
+  }
+}
+
+@keyframes hero-scan-line {
+  0% {
+    transform: translateY(12vh);
+    opacity: 0;
+  }
+  12%,
+  70% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(92vh);
+    opacity: 0;
+  }
+}
+
+.hero-line-drift {
+  animation: hero-line-drift 18s ease-in-out infinite;
+}
+
+.hero-line-drift-reverse {
+  animation: hero-line-drift-reverse 22s ease-in-out infinite;
+}
+
+.hero-scan-line {
+  animation: hero-scan-line 9s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+.hero-light-plane {
+  opacity: 0.9;
+  transform: translateY(104%);
+}
+
+.hero-process-card {
+  opacity: 0.54;
+}
+
+.hero-system-grid,
+.hero-system-line {
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal, .animate-float, .animate-glow {
+  .reveal,
+  .animate-float,
+  .animate-glow,
+  .hero-line-drift,
+  .hero-line-drift-reverse,
+  .hero-scan-line {
     animation: none;
+  }
+
+  .hero-scroll-experience {
+    margin-top: -73px;
+  }
+
+  .hero-light-plane {
+    transform: translateY(58%);
+    opacity: 1;
+  }
+
+  .hero-system-map,
+  .hero-system-grid,
+  .hero-system-line,
+  .hero-support-line {
+    opacity: 1;
   }
 }
 
