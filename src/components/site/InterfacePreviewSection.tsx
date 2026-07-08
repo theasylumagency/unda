@@ -9,29 +9,24 @@ export default function InterfacePreviewSection() {
     interfacePreview.tabs.find((tab) => tab.id === activeId) ?? interfacePreview.tabs[0];
 
   return (
-    <section className="relative overflow-hidden border-b border-surface-border py-20 md:py-32">
-      {/* Background ambient glow */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 h-[400px] w-[400px] rounded-full bg-accent-glow/5 blur-[120px] pointer-events-none" />
-
-      <div className="reveal mx-auto max-w-6xl px-6 md:px-10 relative z-10">
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/5 px-3 py-1 font-mono text-xs uppercase tracking-widest text-accent">
-          {interfacePreview.eyebrow}
-        </span>
-        <h2 className="mt-6 max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight text-ink md:text-5xl">
+    <section className="system-section py-20 md:py-32">
+      <div className="reveal relative z-10 mx-auto max-w-6xl px-6 md:px-10">
+        <span className="system-kicker">{interfacePreview.eyebrow}</span>
+        <h2 className="mt-5 max-w-3xl font-display text-3xl font-semibold leading-tight tracking-normal text-[#151514] md:text-5xl">
           {interfacePreview.headline}
         </h2>
 
-        <div className="mt-12 flex flex-wrap gap-3">
+        <div className="mt-12 grid gap-2 rounded-[8px] border border-[#151514]/12 bg-[#151514]/10 p-px sm:grid-cols-3 lg:grid-cols-6">
           {interfacePreview.tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveId(tab.id)}
               aria-pressed={tab.id === activeId}
-              className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all ${
+              className={`min-h-11 rounded-[7px] px-4 py-2.5 text-sm font-semibold transition-colors ${
                 tab.id === activeId
-                  ? "border-accent bg-accent text-white shadow-md shadow-accent/20"
-                  : "border-surface-border bg-surface text-muted hover:border-accent/30 hover:text-ink hover:bg-black/5"
+                  ? "bg-[#151514] text-[#f6f1e5]"
+                  : "bg-[#f8f5ed] text-[#68655d] hover:bg-[#fffef8] hover:text-[#151514]"
               }`}
             >
               {tab.label}
@@ -39,31 +34,46 @@ export default function InterfacePreviewSection() {
           ))}
         </div>
 
-        <div className="mt-10 rounded-3xl p-2 glass-panel shadow-xl shadow-black/5 relative">
-          <div className="absolute inset-0 -z-10 rounded-3xl bg-gradient-to-b from-surface-border to-transparent" />
-          
-          <div className="rounded-2xl border border-surface-border bg-paper/80 backdrop-blur-md p-8 md:p-12">
-            <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-              <div className="max-w-sm">
-                <h3 className="font-display text-2xl font-semibold text-ink">{active.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{active.description}</p>
-              </div>
-              <div className="flex-1 md:max-w-md">
-                <div className="flex flex-col gap-3">
-                  {active.rows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="flex items-center justify-between gap-4 rounded-xl border border-surface-border bg-surface/50 px-5 py-4 transition-colors hover:bg-black/5"
-                    >
-                      <span className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-                        {row.label}
-                      </span>
-                      <span className="text-right text-sm font-medium text-ink/90">{row.value}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+        <div className="system-panel mt-8 overflow-hidden">
+          <div className="grid border-b border-[#151514]/10 bg-[#fffef8]/48 md:grid-cols-[0.72fr_1.28fr]">
+            <div className="border-b border-[#151514]/10 p-6 md:border-b-0 md:border-r md:p-8">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8b6f2f]">
+                active module
+              </p>
+              <h3 className="mt-5 font-display text-2xl font-semibold text-[#151514]">
+                {active.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-[#68655d]">{active.description}</p>
             </div>
+
+            <div className="grid content-start">
+              {active.rows.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid gap-3 border-b border-[#151514]/10 px-6 py-5 last:border-b-0 sm:grid-cols-[10rem_1fr] md:px-8"
+                >
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#8b6f2f]">
+                    {row.label}
+                  </span>
+                  <span className="text-sm font-medium leading-relaxed text-[#151514]/86">
+                    {row.value}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-px bg-[#151514]/10 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-[#151514]/48 sm:grid-cols-6">
+            {interfacePreview.tabs.map((tab) => (
+              <span
+                key={tab.id}
+                className={`bg-[#f8f5ed]/90 px-3 py-3 ${
+                  tab.id === activeId ? "text-[#151514]" : ""
+                }`}
+              >
+                {tab.id === activeId ? "online" : "ready"}
+              </span>
+            ))}
           </div>
         </div>
       </div>
