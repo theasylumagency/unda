@@ -9,9 +9,14 @@ export default function PricingSection() {
         <h2 className="mt-5 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-normal text-[#151514] md:text-5xl">
           {pricing.headline}
         </h2>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-[#68655d]">{pricing.note}</p>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#68655d]">{pricing.note}</p>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[8px] border border-[#151514]/12 bg-[#151514]/10 md:grid-cols-3">
+        <div className="mt-12 flex items-center gap-3 rounded-[8px] border border-[#c6a35c]/40 bg-[#fffdf4] px-5 py-4">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[#c6a35c]" />
+          <p className="text-sm font-medium text-[#151514]/85">{pricing.trialNote}</p>
+        </div>
+
+        <div className="mt-6 grid gap-px overflow-hidden rounded-[8px] border border-[#151514]/12 bg-[#151514]/10 md:grid-cols-3">
           {pricing.plans.map((plan) => (
             <div
               key={plan.name}
@@ -30,22 +35,32 @@ export default function PricingSection() {
               <p className="mt-3 text-sm leading-relaxed text-[#68655d]">
                 {plan.description}
               </p>
-              <p className="mt-8 border-y border-[#151514]/10 py-5 font-display text-4xl font-semibold text-[#151514]">
-                {plan.price}
+              <p className="mt-8 border-y border-[#151514]/10 py-5">
+                <span className="font-display text-4xl font-semibold text-[#151514]">
+                  {plan.price}
+                </span>
+                <span className="ml-1 text-sm font-medium text-[#68655d]">{plan.per}</span>
               </p>
 
-              <ul className="mt-7 flex-1 space-y-3 text-sm">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8b6f2f]" />
-                    <span className="leading-relaxed text-[#68655d]">{f}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-7 flex-1">
+                {plan.includesNote && (
+                  <p className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8b6f2f]">
+                    {plan.includesNote}
+                  </p>
+                )}
+                <ul className="space-y-3 text-sm">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-3">
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8b6f2f]" />
+                      <span className="leading-relaxed text-[#68655d]">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               <Link
                 href={plan.cta.href}
-                className={`mt-10 rounded-[8px] px-6 py-4 text-center text-sm font-semibold transition-colors ${
+                className={`mt-10 rounded-[8px] px-6 py-4 text-center text-sm font-semibold transition-[background-color,transform] duration-200 active:scale-[0.985] ${
                   plan.highlight
                     ? "bg-[#151514] text-[#f6f1e5] hover:bg-[#2a2926]"
                     : "border border-[#151514]/14 bg-[#fffef8]/62 text-[#151514] hover:bg-[#fffef8]"
@@ -56,6 +71,10 @@ export default function PricingSection() {
             </div>
           ))}
         </div>
+
+        <p className="mt-5 text-xs leading-relaxed text-[#151514]/50">
+          გაუქმება ნებისმიერ დროს · ფასები მითითებულია ლარში
+        </p>
       </div>
     </section>
   );

@@ -147,10 +147,14 @@ section[id] {
 }
 
 /* Animations */
-@keyframes reveal {
+/* .reveal is driven by GSAP ScrollTrigger (see ScrollReveal.tsx).
+   Elements stay visible by default so content is never lost without JS. */
+
+/* Interface preview: tab panel swap */
+@keyframes panel-fade {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -158,8 +162,159 @@ section[id] {
   }
 }
 
-.reveal {
-  animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.panel-swap {
+  animation: panel-fade 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* FAQ: soft open */
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details.faq-item[open] .faq-answer {
+  animation: faq-open 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Control modes: pipeline dots */
+/* Operator Mode — უწყვეტი ნაკადი */
+@keyframes control-flow {
+  0% {
+    left: 2%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 95%;
+    opacity: 0;
+  }
+}
+
+.control-dot-flow {
+  transform: translateY(-50%);
+  animation: control-flow 3.2s linear infinite;
+}
+
+/* Review Mode — ჩერდება review-ზე, პულსირებს, მერე აგრძელებს */
+@keyframes control-gate-move {
+  0% {
+    left: 2%;
+    opacity: 0;
+  }
+  8% {
+    left: 10%;
+    opacity: 1;
+  }
+  30% {
+    left: 49%;
+  }
+  68% {
+    left: 49%;
+  }
+  90% {
+    left: 90%;
+    opacity: 1;
+  }
+  100% {
+    left: 95%;
+    opacity: 0;
+  }
+}
+
+@keyframes control-gate-pulse {
+  0%,
+  30%,
+  70%,
+  100% {
+    transform: translateY(-50%) scale(1);
+  }
+  38%,
+  54% {
+    transform: translateY(-50%) scale(1.7);
+  }
+  46%,
+  62% {
+    transform: translateY(-50%) scale(1);
+  }
+}
+
+.control-dot-gate {
+  animation:
+    control-gate-move 5.6s ease-in-out infinite,
+    control-gate-pulse 5.6s ease-in-out infinite;
+}
+
+/* Technology: task → model routing */
+@keyframes tech-route {
+  0% {
+    left: 0%;
+    opacity: 0;
+    transform: translateY(-50%);
+  }
+  12% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    left: calc(100% - 6px);
+    opacity: 0;
+    transform: translateY(-50%);
+  }
+}
+
+.tech-route-dot {
+  transform: translateY(-50%);
+  animation: tech-route 2.8s ease-in-out infinite;
+}
+
+@keyframes tech-chip-pulse {
+  0%,
+  74%,
+  100% {
+    border-color: rgba(21, 21, 20, 0.12);
+    box-shadow: none;
+  }
+  82%,
+  90% {
+    border-color: rgba(198, 163, 92, 0.65);
+    box-shadow: 0 0 0 3px rgba(198, 163, 92, 0.12);
+  }
+}
+
+.tech-route-chip {
+  animation: tech-chip-pulse 2.8s ease-in-out infinite;
+}
+
+/* Card hover polish */
+.system-cell {
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .system-cell:hover {
+    border-color: rgba(155, 122, 51, 0.32);
+    background: rgba(255, 254, 248, 0.85);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 44px rgba(21, 21, 20, 0.08);
+  }
 }
 
 @keyframes float {
@@ -257,13 +412,24 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-  .reveal,
   .animate-float,
   .animate-glow,
   .hero-line-drift,
   .hero-line-drift-reverse,
-  .hero-scan-line {
+  .hero-scan-line,
+  .panel-swap,
+  .control-dot-flow,
+  .control-dot-gate,
+  .tech-route-dot,
+  .tech-route-chip,
+  details.faq-item[open] .faq-answer {
     animation: none;
+  }
+
+  .system-cell,
+  .system-cell:hover {
+    transform: none;
+    transition: none;
   }
 
   .hero-scroll-experience {

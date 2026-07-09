@@ -16,7 +16,7 @@ export default function FAQSection() {
                 <span className="text-sm font-semibold text-[#151514]/90 transition-colors group-hover:text-[#8b6f2f] md:text-base">{item.q}</span>
                 <span className="faq-chevron shrink-0 font-mono text-lg text-[#8b6f2f]">+</span>
               </summary>
-              <p className="mt-4 text-sm leading-relaxed text-[#68655d]">{item.a}</p>
+              <p className="faq-answer mt-4 text-sm leading-relaxed text-[#68655d]">{item.a}</p>
             </details>
           ))}
         </div>

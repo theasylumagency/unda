@@ -20,13 +20,13 @@ export default function FinalCTA() {
           <div className="flex flex-col gap-3">
             <Link
               href={finalCta.ctaPrimary.href}
-              className="rounded-[8px] bg-[#151514] px-6 py-4 text-center text-sm font-semibold text-[#f6f1e5] transition-colors hover:bg-[#2a2926]"
+              className="rounded-[8px] bg-[#151514] px-6 py-4 text-center text-sm font-semibold text-[#f6f1e5] transition-[background-color,transform] duration-200 hover:bg-[#2a2926] active:scale-[0.985]"
             >
               {finalCta.ctaPrimary.label}
             </Link>
             <a
               href={finalCta.ctaSecondary.href}
-              className="rounded-[8px] border border-[#151514]/14 bg-[#fffef8]/60 px-6 py-4 text-center text-sm font-semibold text-[#151514] transition-colors hover:bg-[#fffef8]"
+              className="rounded-[8px] border border-[#151514]/14 bg-[#fffef8]/60 px-6 py-4 text-center text-sm font-semibold text-[#151514] transition-[background-color,transform] duration-200 hover:bg-[#fffef8] active:scale-[0.985]"
             >
               {finalCta.ctaSecondary.label}
             </a>

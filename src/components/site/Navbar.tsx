@@ -1,14 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { nav, site } from "@/content/home";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#050506]/78 text-[#f6f1e5] backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-50 border-b text-[#f6f1e5] backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled
+          ? "border-white/14 bg-[#050506]/94 shadow-[0_18px_50px_rgba(0,0,0,0.3)]"
+          : "border-white/10 bg-[#050506]/78"
+      }`}
+    >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-10">
         <Link href="/" className="font-display text-lg font-semibold tracking-tight text-[#f6f1e5]">
           {site.name}
@@ -31,7 +45,7 @@ export default function Navbar() {
           </Link>
           <Link
             href={nav.cta.href}
-            className="rounded-full bg-[#f6f1e5] px-6 py-2.5 text-sm font-semibold text-[#050506] shadow-[0_12px_34px_rgba(246,241,229,0.12)] transition-colors hover:bg-white"
+            className="rounded-full bg-[#f6f1e5] px-6 py-2.5 text-sm font-semibold text-[#050506] shadow-[0_12px_34px_rgba(246,241,229,0.12)] transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.97]"
           >
             {nav.cta.label}
           </Link>

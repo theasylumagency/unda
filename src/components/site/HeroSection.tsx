@@ -287,7 +287,7 @@ export default function HeroSection() {
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href={hero.ctaPrimary.href}
-              className="hero-primary-cta inline-flex min-h-12 items-center justify-center rounded-full bg-[#f6f1e5] px-6 py-3 text-center text-sm font-semibold text-[#080808] shadow-[0_16px_50px_rgba(246,241,229,0.14)] transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6f1e5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050506] md:px-7"
+              className="hero-primary-cta inline-flex min-h-12 items-center justify-center rounded-full bg-[#f6f1e5] px-6 py-3 text-center text-sm font-semibold text-[#080808] shadow-[0_16px_50px_rgba(246,241,229,0.14)] transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f6f1e5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050506] md:px-7"
             >
               {hero.ctaPrimary.label}
             </Link>
