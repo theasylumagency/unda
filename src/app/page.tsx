@@ -4,6 +4,7 @@ import PromiseSection from "@/components/site/PromiseSection";
 import HowItWorksSection from "@/components/site/HowItWorksSection";
 import ControlModesSection from "@/components/site/ControlModesSection";
 import InterfacePreviewSection from "@/components/site/InterfacePreviewSection";
+import VoiceInputSection from "@/components/site/VoiceInputSection";
 import TechnologySection from "@/components/site/TechnologySection";
 import PricingSection from "@/components/site/PricingSection";
 import TrustSection from "@/components/site/TrustSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <HowItWorksSection />
       <ControlModesSection />
       <InterfacePreviewSection />
+      <VoiceInputSection />
       <TechnologySection />
       <PricingSection />
       <TrustSection />

@@ -20,14 +20,13 @@ export default function PricingSection() {
           {pricing.plans.map((plan) => (
             <div
               key={plan.name}
-              className={`flex flex-col bg-[#f8f5ed] p-6 md:p-8 ${
-                plan.highlight
-                  ? "relative shadow-[inset_0_3px_0_#c6a35c]"
-                  : ""
-              }`}
+              className={`flex flex-col bg-[#f8f5ed] p-6 md:p-8 ${plan.highlight
+                ? "relative shadow-[inset_0_3px_0_#c6a35c]"
+                : ""
+                }`}
             >
               {plan.highlight && (
-                <span className="mb-6 w-fit rounded-[4px] bg-[#151514] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f6f1e5]">
+                <span className="absolute top-3 right-3 mb-6 w-fit rounded-[4px] bg-[#151514] px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#f6f1e5]">
                   პოპულარული
                 </span>
               )}
@@ -60,11 +59,10 @@ export default function PricingSection() {
 
               <Link
                 href={plan.cta.href}
-                className={`mt-10 rounded-[8px] px-6 py-4 text-center text-sm font-semibold transition-[background-color,transform] duration-200 active:scale-[0.985] ${
-                  plan.highlight
-                    ? "bg-[#151514] text-[#f6f1e5] hover:bg-[#2a2926]"
-                    : "border border-[#151514]/14 bg-[#fffef8]/62 text-[#151514] hover:bg-[#fffef8]"
-                }`}
+                className={`mt-10 rounded-[8px] px-6 py-4 text-center text-sm font-semibold transition-[background-color,transform] duration-200 active:scale-[0.985] ${plan.highlight
+                  ? "bg-[#151514] text-[#f6f1e5] hover:bg-[#2a2926]"
+                  : "border border-[#151514]/14 bg-[#fffef8]/62 text-[#151514] hover:bg-[#fffef8]"
+                  }`}
               >
                 {plan.cta.label}
               </Link>
@@ -73,7 +71,7 @@ export default function PricingSection() {
         </div>
 
         <p className="mt-5 text-xs leading-relaxed text-[#151514]/50">
-          გაუქმება ნებისმიერ დროს · ფასები მითითებულია ლარში
+          გაუქმება ნებისმიერ დროს · ფასები მითითებულია ლარში · ხმოვანი შეყვანა ყველა გეგმაშია
         </p>
       </div>
     </section>
